@@ -1,36 +1,106 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ajaia Docs
 
-## Getting Started
+A lightweight collaborative document editor inspired by Google Docs. Users can create and format documents, import `.txt` / `.md` / `.docx` files, and share drafts with seeded teammates.
 
-First, run the development server:
+## Demo accounts
+
+Password for every account: `demo123`
+
+| Name | Email |
+| --- | --- |
+| Alice Chen | `alice@ajaia.demo` |
+| Bob Patel | `bob@ajaia.demo` |
+| Carol Nguyen | `carol@ajaia.demo` |
+
+Suggested review flow:
+
+1. Sign in as Alice.
+2. Create a document, apply bold / headings / lists, and rename it.
+3. Upload `public/samples/team-brief.md` or `public/samples/meeting-notes.txt`.
+4. Share the document with `bob@ajaia.demo`.
+5. Sign out, sign in as Bob, and open it from **Shared with me**.
+6. Sign in as Carol and confirm she cannot open Alice's unshared documents.
+
+## Supported uploads
+
+The product accepts:
+
+- `.txt`
+- `.md`
+- `.docx`
+
+Maximum file size is 2 MB. Other types, including PDF, are rejected in the UI and API.
+
+## Local setup
+
+Requirements: Node.js 20.9+ and npm.
+
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+If `MONGODB_URI` is not set, local development starts a persistent MongoDB instance via `mongodb-memory-server` and stores data in the OS temp directory. Refreshing the browser keeps documents, formatting, and shares.
+
+To use MongoDB Atlas locally, copy `.env.example` to `.env.local` and set:
+
+```bash
+MONGODB_URI=mongodb+srv://...
+SESSION_SECRET=replace-with-a-long-random-string
+```
+
+On Windows PowerShell, the same commands work. Use `copy .env.example .env.local` if you want Atlas locally.
+
+## Scripts
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm test
+npm run build
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Production deployment
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+This app is designed to deploy as a single Next.js project on Vercel, with MongoDB Atlas as the database.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Required environment variables:
 
-## Learn More
+- `MONGODB_URI`
+- `SESSION_SECRET`
 
-To learn more about Next.js, take a look at the following resources:
+On first request, the app seeds the three demo users if they do not already exist.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Deploy steps:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Create a free MongoDB Atlas cluster and copy the connection string.
+2. In Atlas Network Access, allow `0.0.0.0/0` so Vercel can connect.
+3. Import this repo into Vercel.
+4. Set `MONGODB_URI` and `SESSION_SECRET`.
+5. Deploy and open the generated URL.
 
-## Deploy on Vercel
+## What is working
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Seeded login
+- Document create, rename, rich-text edit, autosave, and reopen
+- File import for `.txt`, `.md`, and `.docx`
+- Owner sharing by email
+- Owned vs shared document lists
+- Persistence across refresh
+- Access checks for unshared users
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Intentionally deprioritized
+
+- Real-time multiplayer cursors
+- Comments and suggestion mode
+- Version history
+- PDF export
+- Enterprise roles beyond owner / editor
+
+## Next 2-4 hours
+
+- Presence indicators for who else has a document open
+- Markdown export
+- Stronger share roles (`viewer` vs `editor`)

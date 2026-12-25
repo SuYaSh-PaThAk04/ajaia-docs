@@ -1,0 +1,3 @@
+Weekly sync
+
+Discussed the editor scope, sharing flow, and what to leave out of the first version.
