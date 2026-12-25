@@ -62,6 +62,25 @@ npm run build
 npm start
 ```
 
+## Docker
+
+Build the image:
+
+```bash
+docker build -t ajaia-docs .
+```
+
+Run it with a MongoDB connection string. Production mode requires `MONGODB_URI`.
+
+```bash
+docker run --rm -p 3000:3000 \
+  -e MONGODB_URI="mongodb+srv://..." \
+  -e SESSION_SECRET="replace-with-a-long-random-string" \
+  ajaia-docs
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
 ## Production deployment
 
 This app is designed to deploy as a single Next.js project on Vercel, with MongoDB Atlas as the database.

@@ -1,0 +1,13 @@
+node_modules
+.next
+.git
+.gitignore
+.data
+coverage
+npm-debug.log*
+.env*
+!.env.example
+*.md
+VIDEO_URL.txt
+Dockerfile
+.dockerignore
